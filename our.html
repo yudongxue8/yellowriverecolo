@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>绿廊温度 金堤众缮 - 联系我们</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    
+    <!-- 配置Tailwind自定义颜色 - 浅绿色系 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4D7C0F', // 深绿色作为主色
+                        secondary: '#84CC16', // 中绿色作为辅助色
+                        accent: '#A3E635', // 浅绿色作为强调色
+                        wechat: '#07C160',
+                        douyin: '#FE2C55',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .card-shadow {
+                box-shadow: 0 10px 25px -5px rgba(77, 124, 15, 0.08), 0 8px 10px -6px rgba(77, 124, 15, 0.05);
+            }
+            .hover-scale {
+                transition: transform 0.3s ease;
+            }
+            .hover-scale:hover {
+                transform: scale(1.03);
+            }
+            .bg-gradient-green {
+                background: linear-gradient(135deg, #A3E635 0%, #65A30D 100%);
+            }
+            /* 图片弹窗样式 */
+            .modal {
+                display: none;
+                position: fixed;
+                z-index: 100;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                overflow: auto;
+                background-color: rgba(0, 0, 0, 0.8);
+            }
+            .modal-content {
+                margin: auto;
+                display: block;
+                max-width: 90%;
+                max-height: 80%;
+                animation: zoom 0.3s;
+            }
+            @keyframes zoom {
+                from {transform: scale(0)}
+                to {transform: scale(1)}
+            }
+            .close {
+                position: absolute;
+                top: 20px;
+                right: 35px;
+                color: white;
+                font-size: 40px;
+                font-weight: bold;
+                transition: 0.3s;
+            }
+            .close:hover {
+                color: #bbb;
+                cursor: pointer;
+            }
+        }
+    </style>
+</head>
+<body class="bg-green-50 font-sans text-gray-800 min-h-screen">
+    <!-- 顶部导航栏 -->
+    <header class="bg-white shadow-sm sticky top-0 z-10 transition-all duration-300">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-primary">
+                <i class="fa fa-leaf mr-2"></i>绿廊温度 金堤众缮
+            </h1>
+            <nav>
+                <ul class="flex space-x-6">
+                    <li><a href="index.html" class="nav-item">首页</a></li>
+                    <li><a href="#wechat" class="text-gray-600 hover:text-wechat transition-colors"><i class="fa fa-weixin mr-1"></i>微信公众号</a></li>
+                    <li><a href="#douyin" class="text-gray-600 hover:text-douyin transition-colors"><i class="fa fa-music mr-1"></i>抖音</a></li>
+                    <li><a href="#contact" class="text-gray-600 hover:text-primary transition-colors"><i class="fa fa-envelope mr-1"></i>联系方式</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 主要内容 -->
+    <main class="container mx-auto px-4 py-12">
+        <!-- 项目简介 -->
+        <section class="text-center mb-16">
+            <div class="w-32 h-32 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6">
+                <img src="dwlogo.jpg" alt="项目标志" class="max-w-full max-h-full object-contain p-4">
+            </div>
+            <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-4 text-primary">欢迎访问青岛农业大学人文社会科学学院<br>“绿廊温度 金堤众缮”赴鲁豫黄河生态廊道调查团主页</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto text-lg">
+                这里可以找到我们的微信公众号、抖音账号以及其他联系方式，
+                <br>期待与您一同关注黄河绿廊建设与金堤修缮事业！
+            </p>
+        </section>
+
+        <!-- 社交媒体卡片 -->
+        <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            <!-- 微信公众号卡片 -->
+            <section id="wechat" class="bg-white rounded-xl p-6 card-shadow hover-scale">
+                <div class="w-16 h-16 rounded-full bg-wechat/10 flex items-center justify-center mb-6">
+                    <i class="fa fa-weixin text-3xl text-wechat"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3 text-primary">微信公众号</h3>
+                <p class="text-gray-600 mb-6">
+                    关注我们的微信公众号，获取团队绿廊建设最新动态和金堤修缮调查进展。
+                </p>
+                <div class="flex flex-col space-y-3">
+                    <button onclick="openImageModal('gzhewm.jpg')"
+                       class="inline-flex items-center justify-center px-5 py-3 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors">
+                        <i class="fa fa-qrcode mr-2"></i>查看公众号二维码
+                    </button>
+                </div>
+            </section>
+
+            <!-- 抖音卡片 -->
+            <section id="douyin" class="bg-white rounded-xl p-6 card-shadow hover-scale">
+                <div class="w-16 h-16 rounded-full bg-douyin/10 flex items-center justify-center mb-6">
+                    <i class="fa fa-music text-3xl text-douyin"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3 text-primary">抖音账号</h3>
+                <p class="text-gray-600 mb-6">
+                    在抖音关注我们，观看绿廊风光和修缮过程的精彩短视频。
+                </p>
+                <div class="flex flex-col space-y-3">
+                    <button onclick="openImageModal('dyewm.jpg')"
+                       class="inline-flex items-center justify-center px-5 py-3 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors">
+                        <i class="fa fa-qrcode mr-2"></i>查看抖音二维码
+                    </button>
+                </div>
+            </section>
+
+            <!-- 联系方式卡片 -->
+            <section id="contact" class="bg-white rounded-xl p-6 card-shadow hover-scale">
+                <div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-6">
+                    <i class="fa fa-envelope text-3xl text-primary"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3 text-primary">联系方式</h3>
+                <ul class="space-y-4 text-gray-600 mb-6">
+                    <li class="flex items-center">
+                        <i class="fa fa-envelope-o text-primary mr-3 w-5 text-center"></i>
+                        <span>邮箱:19819511956@163.com </span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fa fa-phone text-primary mr-3 w-5 text-center"></i>
+                        <span>电话: 198-1951-1956</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fa fa-map-marker text-primary mr-3 w-5 text-center"></i>
+                        <span>地址:青岛农业大学</span>
+                    </li>
+                </ul>
+            </section>
+        </div>
+    </main>
+
+    <!-- 图片弹窗 -->
+    <div id="imageModal" class="modal">
+        <span class="close" onclick="closeImageModal()">&times;</span>
+        <img class="modal-content" id="modalImage" alt="弹窗图片">
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-800 text-white mt-20 py-10">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <p class="text-gray-400">© 2023青岛农业大学 绿廊温度 金堤众缮. 保留所有权利.</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#wechat" class="text-gray-400 hover:text-wechat transition-colors">
+                        <i class="fa fa-weixin text-xl"></i>
+                    </a>
+                    <a href="#douyin" class="text-gray-400 hover:text-douyin transition-colors">
+                        <i class="fa fa-music text-xl"></i>
+                    </a>
+                    <a href="#contact" class="text-gray-400 hover:text-accent transition-colors">
+                        <i class="fa fa-envelope text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // 获取弹窗元素
+        const modal = document.getElementById("imageModal");
+        const modalImg = document.getElementById("modalImage");
+
+        // 打开图片弹窗
+        function openImageModal(imagePath) {
+            modal.style.display = "block";
+            modalImg.src = imagePath;
+            // 阻止页面滚动
+            document.body.style.overflow = "hidden";
+        }
+
+        // 关闭图片弹窗
+        function closeImageModal() {
+            modal.style.display = "none";
+            // 恢复页面滚动
+            document.body.style.overflow = "auto";
+        }
+
+        // 点击弹窗外部关闭
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeImageModal();
+            }
+        }
+
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('py-2');
+                header.classList.remove('py-4');
+                header.classList.add('shadow');
+            } else {
+                header.classList.add('py-4');
+                header.classList.remove('py-2');
+                header.classList.remove('shadow');
+            }
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+    

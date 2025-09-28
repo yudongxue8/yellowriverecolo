@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>动态数据监测</title>
+      <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            neon: {
+              cyan: '#00F0FF',
+              magenta: '#FF00F0',
+              green: '#00FF80',
+              blue: '#0080FF',
+              yellow: '#FFF000',
+              orange: '#FF8000',
+            },
+            dark: {
+              purple: '#2A0F55',
+              black: '#0A0A1A',
+            }
+          },
+          fontFamily: {
+            cyber: ['Orbitron', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .neon-border-cyan {
+        box-shadow: 0 0 5px #00F0FF, inset 0 0 5px #00F0FF;
+      }
+      .neon-border-magenta {
+        box-shadow: 0 0 5px #FF00F0, inset 0 0 5px #FF00F0;
+      }
+      .neon-border-blue {
+        box-shadow: 0 0 5px #0080FF, inset 0 0 5px #0080FF;
+      }
+      .neon-border-orange {
+        box-shadow: 0 0 5px #FF8000, inset 0 0 5px #FF8000;
+      }
+      .glow-cyan {
+        text-shadow: 0 0 8px #00F0FF;
+      }
+      .glow-magenta {
+        text-shadow: 0 0 8px #FF00F0;
+      }
+      .glow-green {
+        text-shadow: 0 0 8px #00FF80;
+      }
+      .glow-orange {
+        text-shadow: 0 0 8px #FF8000;
+      }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-dark-purple text-white font-cyber overflow-x-hidden">
+    <div class="min-h-screen p-4">
+    <header class="flex items-center justify-between mb-6">
+      <h1 class="text-[clamp(2rem,5vw,3rem)] font-bold text-neon-cyan glow-cyan">
+        黄河生态廊道 <span class="text-white">动态监测平台</span>
+      </h1>
+      <div class="flex space-x-3">
+        <!-- 设置按钮 -->
+        <button id="settingBtn" class="px-4 py-2 bg-neon-magenta/20 neon-border-magenta rounded text-neon-magenta glow-magenta hover:bg-neon-magenta/40 transition-colors">
+          设置
+        </button>
+        <!-- 刷新按钮 -->
+        <button id="refreshBtn" class="px-4 py-2 bg-neon-magenta/20 neon-border-magenta rounded text-neon-magenta glow-magenta hover:bg-neon-magenta/40 transition-colors">
+          刷新
+        </button>
+        <!-- 帮助按钮 -->
+        <button id="helpBtn" class="px-4 py-2 bg-neon-magenta/20 neon-border-magenta rounded text-neon-magenta glow-magenta hover:bg-neon-magenta/40 transition-colors">
+          帮助
+        </button>
+      </div>
+    </header>
+
+    <main class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="lg:col-span-1 bg-dark-black/50 rounded-lg p-4 neon-border-cyan">
+        <h2 class="text-neon-cyan text-xl mb-4">区域民生效益对比</h2>
+        <div class="h-[300px]">
+          <canvas id="regionChart"></canvas>
+        </div>
+      </div>
+
+      <div class="lg:col-span-1 bg-dark-black/50 rounded-lg p-4 neon-border-orange">
+        <h2 class="text-neon-orange text-xl mb-4">综合治理效能评估</h2>
+        <div class="h-[300px]">
+          <canvas id="efficiencyChart"></canvas>
+        </div>
+      </div>
+
+      <div class="lg:col-span-1 flex flex-col space-y-6">
+        <div class="bg-dark-black/50 rounded-lg p-4 neon-border-magenta">
+          <h2 class="text-neon-magenta text-xl mb-4">居民满意度</h2>
+          <div class="flex flex-col items-center justify-center h-40">
+            <span class="text-[clamp(2.5rem,8vw,4rem)] font-bold text-neon-magenta glow-magenta" id="satisfaction">92%</span>
+            <div class="flex space-x-2 mt-2">
+              <div class="w-8 h-8 bg-neon-magenta/30 rounded-full animate-pulse"></div>
+              <div class="w-8 h-8 bg-neon-magenta/30 rounded-full animate-pulse" style="animation-delay: 0.2s"></div>
+              <div class="w-8 h-8 bg-neon-magenta/30 rounded-full animate-pulse" style="animation-delay: 0.4s"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-dark-black/50 rounded-lg p-4 neon-border-blue">
+          <h2 class="text-neon-blue text-xl mb-4">生态改善指数</h2>
+          <div class="flex flex-col items-center justify-center h-40">
+            <span class="text-[clamp(2.5rem,8vw,4rem)] font-bold text-neon-blue" id="ecoIndex">85</span>
+            <div class="flex space-x-2 mt-2">
+              <div class="w-6 h-6 bg-neon-blue/30 rounded-full animate-pulse"></div>
+              <div class="w-6 h-6 bg-neon-blue/30 rounded-full animate-pulse" style="animation-delay: 0.3s"></div>
+              <div class="w-6 h-6 bg-neon-blue/30 rounded-full animate-pulse" style="animation-delay: 0.6s"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="mt-8 bg-dark-black/50 rounded-lg p-4 neon-border-cyan">
+      <div class="flex items-center justify-center">
+        <span class="text-[clamp(1.2rem,3vw,1.8rem)] text-neon-cyan">SYSTEM STATUS: </span>
+        <span class="text-[clamp(1.2rem,3vw,1.8rem)] text-neon-magenta glow-magenta">ONLINE</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // 区域民生效益对比柱状图
+    const regionCtx = document.getElementById('regionChart').getContext('2d');
+    const regionChart = new Chart(regionCtx, {
+      type: 'bar',
+      data: {
+        labels: ['济南', '洛阳', '东营', '菏泽', '聊城'],
+        datasets: [{
+          label: '民生满意度',
+          data: [92, 88, 90, 85, 87],
+          backgroundColor: [
+            'rgba(0, 240, 255, 0.7)',
+            'rgba(255, 0, 240, 0.7)',
+            'rgba(0, 128, 255, 0.7)',
+            'rgba(255, 240, 0, 0.7)',
+            'rgba(255, 128, 0, 0.7)'
+          ],
+          borderColor: [
+            'rgba(0, 240, 255, 1)',
+            'rgba(255, 0, 240, 1)',
+            'rgba(0, 128, 255, 1)',
+            'rgba(255, 240, 0, 1)',
+            'rgba(255, 128, 0, 1)'
+          ],
+          borderWidth: 1
+        }, {
+          label: '生态改善度',
+          data: [85, 82, 88, 80, 83],
+          backgroundColor: [
+            'rgba(0, 240, 255, 0.3)',
+            'rgba(255, 0, 240, 0.3)',
+            'rgba(0, 128, 255, 0.3)',
+            'rgba(255, 240, 0, 0.3)',
+            'rgba(255, 128, 0, 0.3)'
+          ],
+          borderColor: [
+            'rgba(0, 240, 255, 1)',
+            'rgba(255, 0, 240, 1)',
+            'rgba(0, 128, 255, 1)',
+            'rgba(255, 240, 0, 1)',
+            'rgba(255, 128, 0, 1)'
+          ],
+          borderWidth: 1
+        }]
+      },
+      options: {
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 100,
+            grid: {
+              color: 'rgba(255, 255, 255, 0.1)'
+            },
+            ticks: {
+              color: 'white'
+            }
+          },
+          x: {
+            grid: {
+              color: 'rgba(255, 255, 255, 0.1)'
+            },
+            ticks: {
+              color: 'white'
+            }
+          }
+        },
+        plugins: {
+          legend: {
+            position: 'top',
+            labels: {
+              color: 'white'
+            }
+          }
+        }
+      }
+    });
+
+    // 综合治理效能评估雷达图
+    const efficiencyCtx = document.getElementById('efficiencyChart').getContext('2d');
+    let efficiencyChart = new Chart(efficiencyCtx, {
+      type: 'radar',
+      data: {
+        labels: ['生态修复', '文化传播', '民生保障', '区域协调', '数字治理'],
+        datasets: [{
+          label: '治理效能',
+          data: [90, 85, 92, 80, 88],
+          backgroundColor: 'rgba(255, 128, 0, 0.2)',
+          borderColor: 'rgba(255, 128, 0, 1)',
+          pointBackgroundColor: 'rgba(255, 128, 0, 1)',
+          pointBorderColor: '#fff',
+          pointHoverBackgroundColor: '#fff',
+          pointHoverBorderColor: 'rgba(255, 128, 0, 1)'
+        }]
+      },
+      options: {
+        animation: {
+          duration: 2000,
+          easing: 'easeOutQuart'
+        },
+        scales: {
+          r: {
+            angleLines: {
+              color: 'rgba(255, 255, 255, 0.1)'
+            },
+            grid: {
+              color: 'rgba(255, 255, 255, 0.1)'
+            },
+            pointLabels: {
+              color: 'white',
+              font: {
+                size: 12
+              }
+            },
+            ticks: {
+              backdropColor: 'transparent',
+              color: 'rgba(255, 255, 255, 0.5)'
+            }
+          }
+        },
+        plugins: {
+          legend: {
+            display: false
+          }
+        }
+      }
+    });
+
+    // 模拟数据实时更新
+    setInterval(() => {
+      // 更新居民满意度
+      const randomSatisfaction = Math.floor(Math.random() * 5) + 88;
+      document.getElementById('satisfaction').textContent = randomSatisfaction + '%';
+      
+      // 更新生态改善指数
+      const randomEcoIndex = Math.floor(Math.random() * 10) + 78;
+      document.getElementById('ecoIndex').textContent = randomEcoIndex;
+
+      // 动态更新雷达图数据
+      const newData = [
+        Math.floor(Math.random() * 10) + 80,
+        Math.floor(Math.random() * 10) + 80,
+        Math.floor(Math.random() * 10) + 85,
+        Math.floor(Math.random() * 10) + 75,
+        Math.floor(Math.random() * 10) + 83
+      ];
+      efficiencyChart.data.datasets[0].data = newData;
+      efficiencyChart.update();
+    }, 5000);
+
+    // 按钮交互逻辑
+    // 设置按钮
+    document.getElementById('settingBtn').addEventListener('click', () => {
+      window.location.href="set.html";
+    });
+
+    // 刷新按钮
+    document.getElementById('refreshBtn').addEventListener('click', () => {
+      // 模拟刷新数据
+      regionChart.update();
+      efficiencyChart.update();
+      alert('数据已刷新');
+    });
+
+    // 帮助按钮
+    document.getElementById('helpBtn').addEventListener('click', () => {
+      alert('帮助信息：该平台用于监测黄河生态廊道的民生效益与治理效能，数据每5秒自动更新一次。');
+    });
+  </script>
+</body>
+</html>

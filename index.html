@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>“黄河生态廊道”首页</title>
+
+
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="header">
+            <div class="logo">
+                <img src="logo.jpg" alt="LOGO" width="50px" height="50px">
+            </div>
+            <div class="nav">
+                    <a href="shouye1.html">主页</a>
+                    <a href="jinan.html">山东济南段</a>
+                    <a href="heze.html">山东菏泽段</a>
+                    <a href="liaocheng.html">山东聊城段</a>
+                    <a href="dongying.html">山东东营段</a>
+                     <a href="dezhou.html">山东德州段</a>
+                    <a href="luoyang.html">河南洛阳段</a>
+                    <a href="our.html">关于我们</a>
+            </div>
+            <div class="search">
+                 <input type="text" placeholder="搜索内容">
+            </div>
+    </div>
+    <div id="banner">
+        <ul id="imglist">
+            <li><img src="img1.jpg" alt="" width="100%" height="100%"></li>
+            <li><img src="img2.jpg" alt="" width="100%" height="100%"></li>
+            <li><img src="img3.jpg" alt="" width="100%" height="100%"></li>
+            <li><img src="img4.jpg" alt="" width="100%" height="100%"></li>
+            <li><img src="img1.jpg" alt="" width="100%" height="100%"></li>
+        </ul>
+            <div class="box-left">&lt;</div>
+    <div class="box-right">&gt;</div>
+    <div class="box-choose">
+        <ul>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+        </ul>
+    </div>
+    </div>
+    <script>
+        var boxleft=document.querySelector(".box-left");
+        var boxright=document.querySelector(".box-right");
+        var boxchoose=document.querySelector(".box-choose").getElementsByTagName("li");
+        var left=0;
+        var m=Math.floor(-left/1550);
+        var timer;
+        run();
+        function run(){
+            if(left <= -6200) {
+                left = 0; // Reset to the first image
+            }
+            imglist.style.marginLeft=left+"px";
+            var n=(left%1550==0)?n=1600:n=10;
+            left-=10;
+            timer=setTimeout(run,n);2
+        }
+        function imgchange(n){
+            let lt =-(n*1550);
+            imglist.style.marginLeft=lt+"px";
+            left = lt; // Update left to the new position
+        }
+        boxleft.onclick=function(){
+            let pre=Math.floor(-left/1550)-1;
+            if(pre==-1){
+                pre=3;
+            }
+            imgchange(pre);
+        }
+        boxright.onclick=function(){
+            let next=Math.floor(-left/1550)+1;
+            if(next==4){
+                next=0;
+            }
+            imgchange(next);
+        }
+    </script>
+
+    <section class="textcontent">
+    <h3 data-text="黄河生态廊道人本价值挖掘与政策创见调研">黄河生态廊道人本价值挖掘与政策创见调研</h3>
+    </section>
+
+<div class="monitor-tip-section">
+  <div class="monitor-tip">
+    <span class="tip-text">点击查看黄河生态廊道实时监测</span><br><br>
+    <a href="data.html" class="tech-circle">
+      <svg class="arrow" viewBox="0 0 24 24">
+        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5"></path>
+        <path d="M10 17l8-6-8-6v12z"></path>
+      </svg>
+    </a >
+  </div>
+</div>
+
+
+    <section class="content">
+  <div class="card">
+    <img src="img1.jpg" alt="山东济南段">
+    <h4><a href="jinan.html">山东济南段：</a></h4>
+    <p class="summary">在山东济南段，我们围绕“河城一体”开展调研，旨在探寻黄河与城市融合发展之道,为后续相关规划提供了参考。</p >
+  </div>
+  <div class="card">
+    <img src="img2.jpg" alt="山东东营段">
+    <h4><a href="dongying.html">山东东营段：</a></h4>
+    <p class="summary">作为黄河下游的标志性节点，黄河入海口生态廊道兼具生态保护、湿地涵养与民生服务多重功能</p >
+  </div>
+   <div class="card">
+    <img src="dezhou.jpg" alt="山东德州段">
+    <h4><a href="dezhou.html">山东德州段：</a></h4>
+    <p class="summary">这里作为德州段黄河生态廊道的重要生态节点，古黄河河道痕迹清晰，沿岸植被覆盖率较高</p >
+  </div>
+  <div class="card">
+    <img src="img3.jpg" alt="山东菏泽段">
+    <h4><a href="heze.html">山东菏泽段：</a></h4>
+    <p class="summary">青岛农业大学调研团赴菏泽鄄城大草原，调研黄河生态廊道节点发展。这里生态修复成果显著，反哺牧业，带动文旅，形成良性循环，是人与自然和谐共生的典范。</p >
+  </div>
+    <div class="card">
+    <img src="liaocheng2.jpg" alt="山东聊城段">
+    <h4><a href="liaocheng.html">山东聊城段：</a></h4>
+    <p class="summary">聊城探黄河廊道，感生态民生融合,调研团聚焦黄河生态廊道议题，在聊城探访黄河生态廊道，体验生态民生融合之景，并进行垃圾清理义务活动。</p >
+  </div>
+    <div class="card">
+    <img src="img4.jpg" alt="河南洛阳段">
+    <h4><a href="luoyang.html">河南洛阳段:</a></h4>
+    <p class="summary">以脚步丈量古老黄河，用专业剖析河流生态，以青春之姿，让二十大擘画的生态蓝图在中华大地接力续写。</p >
+  </div>
+</section>
+<br>
+<!-- 在空白区域插入以下代码 -->
+<section class="tech-entrance py-20 relative overflow-hidden bg-river-dark">
+  <!-- 粒子背景 -->
+  <div class="particle-bg absolute inset-0 opacity-10"></div>
+  
+  <!-- 波浪装饰 -->
+  <svg class="absolute bottom-0 left-0 w-full" viewBox="0 0 100 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 10 C 20 0, 50 0, 100 10 L100 10 L0 10 Z" fill="#1E3A8A" />
+  </svg>
+</section>
+<footer class="footer">
+    <div class="footer-content">
+        <p>&copy; 2025 青岛农业大学. 保留所有权利.</p>
+        <p>地址：青岛农业大学</p>
+        <p>电话：198-1951-1956</p>
+    </div>
+</body>
+</html>
